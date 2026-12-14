@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="manifest.json">
+<title>Test</title>
+</head>
+<body style="font-family:-apple-system;padding:2em;text-align:center">
+<h1>Test de l'app</h1>
+<p>Compteur : <b id="n">0</b></p>
+<button onclick="plus()" style="font-size:1.5em;padding:.5em 1em">+1</button>
+<p id="s"></p>
+<script>
+let n = +(localStorage.getItem('n') || 0);
+document.getElementById('n').textContent = n;
+function plus(){ n++; localStorage.setItem('n', n);
+  document.getElementById('n').textContent = n; }
+document.getElementById('s').textContent =
+  navigator.standalone ? 'Mode application : OUI' : 'Mode application : non';
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
